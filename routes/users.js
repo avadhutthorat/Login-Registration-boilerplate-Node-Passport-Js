@@ -27,7 +27,7 @@ router.post("/register", (req, res) => {
     errors.push({ msg: "Password didnt match" });
   }
 
-  if (password < 6) {
+  if (password && password.length < 6) {
     errors.push({ msg: "password length should be atleast 6 characters" });
   }
 
@@ -84,8 +84,10 @@ router.post("/login", (req, res, next) => {
 });
 
 router.get("/logout", (req, res, next) => {
-  req.logout();
-  req.flash("success_msg", "You have been logged out successfully");
-  res.redirect("/users/login");
+  req.logout((err) => {
+    if (err) return next(err);
+    req.flash("success_msg", "You have been logged out successfully");
+    res.redirect("/users/login");
+  });
 });
 module.exports = router;

@@ -32,8 +32,8 @@ module.exports = function (passport) {
   });
 
   passport.deserializeUser((id, done) => {
-    User.findById(id, (err, user) => {
-      done(err, user);
-    });
+    User.findById(id)
+      .then((user) => done(null, user))
+      .catch(done);
   });
 };

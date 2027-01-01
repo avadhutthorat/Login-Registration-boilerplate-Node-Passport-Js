@@ -1,3 +1,4 @@
+const crypto = require("crypto");
 const express = require("express");
 const ejsLayouts = require("express-ejs-layouts");
 const mongoose = require("mongoose");
@@ -16,7 +17,7 @@ require("./config/passport")(passport);
 //"mongodb+srv://<username>:<password>@cluster0-wnwz9.mongodb.net/<collection_name>?retryWrites=true&w=majority"
 const db = require("./config/keys").MongoURI;
 mongoose
-  .connect(db, { useNewUrlParser: true, useUnifiedTopology: true })
+  .connect(db)
   .then(() => console.log("DB connected"))
   .catch((err) => console.log(err));
 
@@ -30,7 +31,7 @@ app.use(express.urlencoded({ extended: false }));
 // express session
 app.use(
   session({
-    secret: "secret",
+    secret: process.env.SESSION_SECRET || crypto.randomBytes(32).toString("hex"),
     resave: true,
     saveUninitialized: true,
   })
